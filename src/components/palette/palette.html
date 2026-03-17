@@ -1,0 +1,28 @@
+@if (paletteOpen) {
+  <div
+    class="h-screen w-85 rounded-r-4xl bg-panel-primary flex flex-col p-8 overflow-hidden relative"
+  >
+    <h2 class="font-bold text-2xl text-blue-900 mb-2">Hello 👋</h2>
+    <span class="font-semibold text-xl text-blue-900">What do we build today?</span>
+    <div
+      class="grid gap-4 mt-4 overflow-auto grid-cols-[repeat(auto-fit,minmax(var(--size-palette-item),1fr))]"
+    >
+      @for (item of paletteItems; track item.item.type) {
+        <ng-diagram-palette-item [item]="item.item">
+          <app-palette-item [item]="item" />
+        </ng-diagram-palette-item>
+      }
+    </div>
+    <div class="absolute top-6 right-4">
+      <button matIconButton matTooltip="Close Palette" (click)="paletteOpen = false">
+        <mat-icon aria-hidden="true" svgIcon="phosphor:caret-double-left" class="text-blue-900!" />
+      </button>
+    </div>
+  </div>
+} @else {
+  <div class="ml-4 mt-4 h-15 w-15 flex items-center justify-center rounded-2xl bg-panel-primary">
+    <button matIconButton matTooltip="Open Palette" (click)="paletteOpen = true">
+      <mat-icon aria-hidden="true" svgIcon="phosphor:caret-double-right" class="text-blue-900!" />
+    </button>
+  </div>
+}

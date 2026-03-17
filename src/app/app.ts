@@ -1,12 +1,20 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { AppComponent } from '../components/diagram/diagram';
+import { PaletteComponent } from '../components/palette/palette';
+import { provideNgDiagram, NgDiagramMinimapComponent } from 'ng-diagram';
+import { PropertiesPanelComponent } from '../components/properties-panel/properties-panel';
+import { ToolbarComponent } from '../components/toolbar/toolbar';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [
+    AppComponent,
+    PaletteComponent,
+    PropertiesPanelComponent,
+    ToolbarComponent,
+    NgDiagramMinimapComponent,
+  ],
+  providers: [provideNgDiagram()],
   templateUrl: './app.html',
-  styleUrl: './app.css'
 })
-export class App {
-  protected readonly title = signal('ng-diagram-warsaw');
-}
+export class App {}

@@ -1,0 +1,36 @@
+@if (panelOpen) {
+  <div
+    class="h-screen w-85 rounded-l-4xl bg-panel-primary flex flex-col p-8 overflow-hidden relative"
+  >
+    <span class="font-semibold text-xl text-blue-900">Properties 🔎</span>
+    @if (!selectedNode()) {
+      <div class="text-blue-900 flex-1 items-center justify-center flex">
+        Select a node to edit its properties
+      </div>
+    } @else {
+      <form class="flex flex-col py-4 w-full" [formGroup]="form">
+        <mat-form-field class="example-full-width">
+          <mat-label>Label</mat-label>
+          <input matInput formControlName="label" />
+        </mat-form-field>
+        @if (selectedNode().type === 'decision') {
+          <mat-form-field class="example-full-width">
+            <mat-label>Options</mat-label>
+            <input matInput type="number" formControlName="options" />
+          </mat-form-field>
+        }
+      </form>
+    }
+    <div class="absolute top-6 right-4">
+      <button matIconButton matTooltip="Close sidebar" (click)="panelOpen = false">
+        <mat-icon aria-hidden="true" svgIcon="phosphor:caret-double-right" class="text-blue-900!" />
+      </button>
+    </div>
+  </div>
+} @else {
+  <div class="mr-4 mt-4 h-15 w-15 flex items-center justify-center rounded-2xl bg-panel-primary">
+    <button matIconButton matTooltip="Open sidebar" (click)="panelOpen = true">
+      <mat-icon aria-hidden="true" svgIcon="phosphor:caret-double-left" class="text-blue-900!" />
+    </button>
+  </div>
+}

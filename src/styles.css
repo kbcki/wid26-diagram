@@ -1,3 +1,28 @@
 /* You can add global styles to this file, and also import other style files */
 
 @import 'tailwindcss';
+@import 'ng-diagram/styles.css';
+
+@theme {
+  --color-background: #FEFBFF;
+  --color-panel-primary: #EBF1FF;
+  --size-palette-item: 80px;
+  --spacing-palette-item: var(--size-palette-item);
+  --color-palette-item: #c7d8ff;
+}
+
+@import '@angular/material/prebuilt-themes/azure-blue.css';
+
+body {
+  background: var(--color-background);
+  height: 100vh;
+  width: 100vw;
+
+  --ngd-diagram-background-color: var(--color-background);
+
+  --ngd-minimap-shadow-color: transparent;
+  --ngd-minimap-border-color: transparent;
+  --ngd-minimap-background: var(--color-panel-primary);
+
+  --ngd-minimap-node-color: var(--color-palette-item);
+}
