@@ -10,7 +10,7 @@
   @for (port of ports(); track port.id) {
     <div class="relative px-4">
       <div class="bg-panel-primary p-2 px-4 rounded-lg">{{ port.label }}</div>
-      <ng-diagram-port [side]="'right'" [type]="'source'" id="'port-{{ port.id }}'" />
+      <ng-diagram-port [side]="'right'" [type]="'source'" [id]="'port-' + port.id" />
     </div>
   }
 </div>
