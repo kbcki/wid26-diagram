@@ -12,6 +12,7 @@ import { BaseNodeData } from '../../../types';
   selector: 'app-knowledge-node',
   templateUrl: './knowledge-node.html',
   imports: [MatIcon, NgDiagramPortComponent],
+  host: { '[class.ng-diagram-port-hoverable-over-node]': 'true' },
   hostDirectives: [{ directive: NgDiagramNodeSelectedDirective, inputs: ['node'] }],
   styles: `
     :host {

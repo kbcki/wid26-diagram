@@ -12,6 +12,7 @@ import { DecisionNodeData } from '../../../types';
   selector: 'app-decision-node',
   templateUrl: './decision-node.html',
   imports: [MatIcon, NgDiagramPortComponent],
+  host: { '[class.ng-diagram-port-hoverable-over-node]': 'true' },
   hostDirectives: [{ directive: NgDiagramNodeSelectedDirective, inputs: ['node'] }],
   styles: `
     :host {

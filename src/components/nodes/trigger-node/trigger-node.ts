@@ -11,6 +11,7 @@ import { MatIcon } from '@angular/material/icon';
   selector: 'app-trigger-node',
   templateUrl: './trigger-node.html',
   imports: [MatIcon, NgDiagramPortComponent],
+  host: { '[class.ng-diagram-port-hoverable-over-node]': 'true' },
   hostDirectives: [{ directive: NgDiagramNodeSelectedDirective, inputs: ['node'] }],
   styles: `
     :host {

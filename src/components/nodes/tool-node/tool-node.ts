@@ -12,6 +12,7 @@ import { BaseNodeData } from '../../../types';
   selector: 'app-tool-node',
   templateUrl: './tool-node.html',
   imports: [MatIcon, NgDiagramPortComponent],
+  host: { '[class.ng-diagram-port-hoverable-over-node]': 'true' },
   hostDirectives: [{ directive: NgDiagramNodeSelectedDirective, inputs: ['node'] }],
   styles: `
     :host {
