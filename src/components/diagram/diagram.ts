@@ -1,11 +1,6 @@
 import { Component } from '@angular/core';
-import { NgDiagramComponent, NgDiagramConfig, NgDiagramNodeTemplateMap, initializeModel } from 'ng-diagram';
-import { TriggerNodeComponent } from '../nodes/trigger-node/trigger-node';
-import { PromptNodeComponent } from '../nodes/prompt-node/prompt-node';
-import { KnowledgeNodeComponent } from '../nodes/knowledge-node/knowledge-node';
-import { ToolNodeComponent } from '../nodes/tool-node/tool-node';
-import { ResultNodeComponent } from '../nodes/result-node/result-node';
-import { DecisionNodeComponent } from '../nodes/decision-node/decision-node';
+import { NgDiagramComponent, NgDiagramConfig, initializeModel } from 'ng-diagram';
+import { nodeTemplateMap as sharedNodeTemplateMap } from '../nodes/node-template-map';
 
 @Component({
   selector: 'app-diagram',
@@ -18,15 +13,7 @@ export class AppComponent {
       zoomToFit: { onInit: true },
     },
   };
-
-  nodeTemplateMap = new NgDiagramNodeTemplateMap([
-    ['trigger', TriggerNodeComponent],
-    ['prompt', PromptNodeComponent],
-    ['knowledge', KnowledgeNodeComponent],
-    ['tool', ToolNodeComponent],
-    ['result', ResultNodeComponent],
-    ['decision', DecisionNodeComponent],
-  ]);
+  nodeTemplateMap = sharedNodeTemplateMap;
 
   model = initializeModel({
     nodes: [
