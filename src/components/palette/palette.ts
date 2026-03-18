@@ -1,9 +1,10 @@
 import { Component } from '@angular/core';
-import { NgDiagramPaletteItem, NgDiagramPaletteItemComponent } from 'ng-diagram';
+import { NgDiagramPaletteItem, NgDiagramPaletteItemComponent, NgDiagramPaletteItemPreviewComponent } from 'ng-diagram';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 
 import { PaletteItemComponent } from '../palette-item/palette-item';
+import { PaletteItemPreviewComponent } from '../palette-item-preview/palette-item-preview';
 import { PaletteItem } from '../../types';
 import { MatTooltipModule } from '@angular/material/tooltip';
 
@@ -13,6 +14,8 @@ import { MatTooltipModule } from '@angular/material/tooltip';
   imports: [
     PaletteItemComponent,
     NgDiagramPaletteItemComponent,
+    NgDiagramPaletteItemPreviewComponent,
+    PaletteItemPreviewComponent,
     MatIconModule,
     MatButtonModule,
     MatTooltipModule,
